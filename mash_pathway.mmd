@@ -1,0 +1,26 @@
+graph TD
+    %% Define Nodes
+    Signal[MASH微环境信号]
+    Axis(LXR/TMEM176A轴)
+    RCT(HSCs胆固醇反向转运能力)
+    Accumulation[细胞内胆固醇蓄积]
+    Pathways{信号通路}
+    HSC_Activation[HSC活化]
+    Fibrosis((肝纤维化进程))
+
+    %% Define Edges and Relationships
+    Signal -- 抑制 --> Axis
+    Axis -- 受损导致 --> RCT
+    RCT -- 下降导致 --> Accumulation
+    Accumulation -- 激活 --> Pathways
+    Pathways -- 驱动 --> HSC_Activation
+    HSC_Activation -- 促进 --> Fibrosis
+
+    %% Detailed Pathways
+    Pathways -- "TLR4/NF-κB" --> HSC_Activation
+    Pathways -- "TGF-β/Smad" --> HSC_Activation
+
+    %% Styles
+    style Signal fill:#ffcccc,stroke:#333,stroke-width:2px
+    style Accumulation fill:#ffffcc,stroke:#333,stroke-width:2px
+    style Fibrosis fill:#ff9999,stroke:#333,stroke-width:2px,color:#000
